@@ -1,9 +1,12 @@
 {
-  "name": "backlog-mcp-server",
+  "name": "@iflow-mcp/backlog-mcp-server",
   "version": "0.1.0",
   "description": "Backlog API MCP Server",
   "type": "module",
   "main": "build/index.js",
+  "bin": {
+    "backlog-mcp-server": "build/index.js"
+  },
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
     "start": "node build/index.js",

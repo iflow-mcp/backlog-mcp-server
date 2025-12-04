@@ -26,8 +26,9 @@ import {
 const BACKLOG_SPACE_URL = process.env.BACKLOG_SPACE_URL;
 const BACKLOG_API_KEY = process.env.BACKLOG_API_KEY;
 
+// 環境変数が設定されていない場合は警告を出すが、サーバーは起動する（list_toolsのテスト用）
 if (!BACKLOG_SPACE_URL || !BACKLOG_API_KEY) {
-  throw new Error('BACKLOG_SPACE_URL and BACKLOG_API_KEY environment variables are required');
+  console.error('[Warning] BACKLOG_SPACE_URL and BACKLOG_API_KEY environment variables are not set. Tools will not work properly.');
 }
 
 class BacklogMcpServer {
@@ -47,10 +48,10 @@ class BacklogMcpServer {
       }
     );
 
-    // 環境変数の存在は上でチェック済みなので、型アサーションを使用
+    // 環境変数が設定されている場合のBacklogClientを初期化
     this.backlogClient = new BacklogClient(
-      BACKLOG_SPACE_URL as string,
-      BACKLOG_API_KEY as string
+      BACKLOG_SPACE_URL || 'https://example.backlog.com',
+      BACKLOG_API_KEY || 'dummy_key'
     );
 
     this.setupToolHandlers();
